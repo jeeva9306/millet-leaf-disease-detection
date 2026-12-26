@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Millet Leaf</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f7ed;
+            text-align: center;
+            padding: 40px 15px;
+            color: #174d2b;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            margin: 60px auto;
+            padding: 40px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000015;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        input {
+            margin: 20px 0;
+            max-width: 100%;
+        }
+
+        button {
+            background: #287a3e;
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #174d2b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Upload Millet Leaf Image</h1>
+
+    <p>Select a millet leaf image to detect its disease.</p>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="leaf_image"
+               accept="image/*" required>
+
+        <br><br>
+
+        <button type="submit">Detect Disease</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
