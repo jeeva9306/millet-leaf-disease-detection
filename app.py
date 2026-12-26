@@ -1,9 +1,10 @@
 from flask import Flask, render_template, request
 import os
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 
-UPLOAD_FOLDER = "static/uploads"
+UPLOAD_FOLDER = "/tmp/millet_uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
@@ -25,9 +26,11 @@ def predict():
     if not file or file.filename == "":
         return "Please select a leaf image"
 
+    filename = secure_filename(file.filename)
+
     image_path = os.path.join(
         app.config["UPLOAD_FOLDER"],
-        file.filename
+        filename
     )
 
     file.save(image_path)
